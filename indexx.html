@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0F1115">
+<title>App de entrenos</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0F1115;
+  --card: #181B21;
+  --line: #232831;
+  --field: #232831;
+  --field-line: #343A45;
+  --text: #F2F3F5;
+  --muted: #A3A9B3;
+  --accent: #C6F135;
+  --warn: #FF9F1C;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); font-family: Inter, system-ui, sans-serif; }
+body { min-height: 100vh; }
+main { max-width: 440px; margin: 0 auto; padding: 32px 16px 48px; display: flex; flex-direction: column; gap: 20px; }
+h1 { margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; line-height: 1.2; }
+h2 { margin: 0; font-size: 14px; font-weight: 600; color: var(--muted); }
+p { margin: 0; line-height: 1.45; }
+.muted { color: var(--muted); font-size: 14px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+label { font-size: 13px; color: var(--muted); display: flex; flex-direction: column; gap: 6px; }
+input[type=text], input[type=email], input[type=password], input[type=search], select {
+  height: 48px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--field-line);
+  background: var(--field); color: var(--text); font-size: 16px; font-family: inherit;
+}
+input:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button { min-height: 48px; border-radius: 12px; border: none; font-size: 16px; font-weight: 600; font-family: inherit; cursor: pointer; }
+.primary { background: var(--accent); color: #0F1115; }
+.secondary { background: var(--field); color: var(--text); border: 1px solid var(--field-line); font-weight: 500; }
+button:disabled { opacity: .6; cursor: default; }
+.tabs { display: flex; gap: 8px; }
+.tabs button { flex: 1; min-height: 44px; font-size: 14px; }
+.tabs .on { background: var(--accent); color: #0F1115; border: none; }
+.roles { display: flex; gap: 8px; }
+.roles label { flex: 1; flex-direction: row; align-items: center; justify-content: center; gap: 8px; min-height: 48px; border-radius: 10px; border: 1px solid var(--field-line); background: var(--field); color: var(--text); font-size: 15px; cursor: pointer; }
+.roles input { accent-color: #C6F135; width: 18px; height: 18px; }
+.msg { font-size: 14px; padding: 10px 12px; border-radius: 10px; background: #2A2F38; }
+.msg.error { color: var(--warn); }
+.msg.ok { color: var(--accent); }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.pill { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: #242932; color: #D5D9E0; }
+.code { font-family: ui-monospace, Menlo, monospace; font-size: 13px; word-break: break-all; padding: 10px 12px; border-radius: 10px; background: var(--field); border: 1px solid var(--field-line); }
+.row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.row:last-child { border-bottom: none; }
+.avatar { width: 44px; height: 44px; border-radius: 50%; background: #242932; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 14px; color: #D5D9E0; flex: none; }
+.filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+select { width: 100%; min-width: 0; }
+details.ex { background: var(--card); border: 1px solid var(--line); border-radius: 14px; margin-bottom: 8px; }
+details.ex summary { list-style: none; cursor: pointer; min-height: 48px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+details.ex summary::-webkit-details-marker { display: none; }
+details.ex[open] summary { border-bottom: 1px solid var(--line); }
+.ex-name { font-size: 15px; font-weight: 500; }
+.ex-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #D5D9E0; line-height: 1.4; }
+.ex-body strong { color: var(--muted); font-weight: 500; }
+.ex-warn { color: var(--warn); }
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+<main id="root" aria-live="polite">
+  <p class="muted">Cargando…</p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
